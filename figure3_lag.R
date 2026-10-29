@@ -106,7 +106,8 @@ fit_lag <- function(spec,fr) {
     if(!is.null(fit$converged)&&!isTRUE(fit$converged))stop("GAM convergence failed")
     if(any(!is.finite(coef(fit))))stop("GAM coefficients are nonfinite")
     fits[[model]]<-fit;cov<-lag_covariance(fit)
-    limits<-as.numeric(quantile(d$lag_years,c(.05,.95),type=7,names=FALSE))
+    #limits<-as.numeric(quantile(d$lag_years,c(.05,.95),type=7,names=FALSE))
+    limits<-range(d$lag_years)
     scientific_assert(all(is.finite(limits))&&limits[2L]>limits[1L],"No supported lag range")
     grid<-seq(limits[1L],limits[2L],length.out=201L)
     nsim<-if(run_profile()=="selftest")200L else 10000L
